@@ -1,0 +1,12 @@
+SELECT COUNT(*) AS users_count FROM users;
+SELECT COUNT(*) AS skills_count FROM skills;
+SELECT COUNT(*) AS client_profiles_count FROM client_profiles;
+SELECT COUNT(*) AS freelancer_profiles_count FROM freelancer_profiles;
+SELECT COUNT(*) AS freelancer_skills_count FROM freelancer_skills;
+SELECT COUNT(*) AS projects_count FROM projects;
+SELECT COUNT(*) AS proposals_count FROM proposals;
+SELECT COUNT(*) AS contracts_count FROM contracts;
+SELECT COUNT(*) AS milestones_count FROM milestones;
+SELECT COUNT(*) AS payments_count FROM payments;
+SELECT COUNT(*) AS messages_count FROM messages;
+SELECT COUNT(*) AS reviews_count FROM reviews;

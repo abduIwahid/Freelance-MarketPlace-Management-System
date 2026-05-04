@@ -1,0 +1,21 @@
+DROP FUNCTION IF EXISTS fn_get_user_role;
+DELIMITER $$
+CREATE FUNCTION fn_get_user_role(in_user_id INT) RETURNS VARCHAR(20)
+DETERMINISTIC
+BEGIN
+  DECLARE r VARCHAR(20);
+  SELECT role INTO r FROM users WHERE user_id = in_user_id LIMIT 1;
+  RETURN r;
+END$$
+DELIMITER ;
+
+DROP FUNCTION IF EXISTS fn_avg_rating;
+DELIMITER $$
+CREATE FUNCTION fn_avg_rating(in_user_id INT) RETURNS DECIMAL(4,2)
+DETERMINISTIC
+BEGIN
+  DECLARE a DECIMAL(6,2);
+  SELECT IFNULL(ROUND(AVG(rating),2), 0) INTO a FROM reviews WHERE reviewee_id = in_user_id;
+  RETURN a;
+END$$
+DELIMITER ;
